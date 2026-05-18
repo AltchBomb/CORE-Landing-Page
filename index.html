@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE — The Founding Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@300;400;500;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --dp:#1A0A2E;
+  --rp:#4A1A7A;
+  --rp2:#5C2490;
+  --orange:#FF9A5B;
+  --mag:#A2236A;
+  --ir:#8FC1B5;
+  --ow:#F0EEE9;
+  --wd:rgba(240,238,233,.55);
+  --wf:rgba(240,238,233,.18);
+  --b:rgba(240,238,233,.1);
+  --bm:rgba(240,238,233,.18);
+  --g:linear-gradient(135deg,var(--orange),var(--mag));
+  --gt:linear-gradient(90deg,var(--orange),var(--mag));
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Syne',sans-serif;background:var(--dp);color:var(--ow);overflow-x:hidden;cursor:none;}
+
+.cursor{position:fixed;width:10px;height:10px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cursor.h{width:28px;height:28px;background:transparent;border:1px solid var(--orange);}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,154,91,.22);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2.5rem;transition:background .4s,border-bottom .3s;}
+nav.sc{background:rgba(26,10,46,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);}
+.nl{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.12em;}
+.nl span{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nr{display:flex;align-items:center;gap:2rem;}
+.nla{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--wd);text-decoration:none;transition:color .2s;}
+.nla:hover{color:var(--orange);}
+.np{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ow);background:var(--g);padding:11px 24px;text-decoration:none;transition:opacity .2s,transform .15s;display:inline-block;}
+.np:hover{opacity:.85;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2.5rem 5rem;position:relative;overflow:hidden;}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 65% 25%,rgba(74,26,122,.6) 0%,transparent 65%),radial-gradient(ellipse 55% 55% at 5% 85%,rgba(162,35,106,.22) 0%,transparent 60%),radial-gradient(ellipse 45% 45% at 95% 90%,rgba(255,154,91,.07) 0%,transparent 60%);pointer-events:none;}
+.hnoise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;opacity:.03;pointer-events:none;}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(143,193,181,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(143,193,181,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black,transparent);pointer-events:none;}
+
+/* countdown top-right */
+.hcount{position:absolute;top:7.5rem;right:2.5rem;text-align:right;opacity:0;animation:fi 1s 1.8s ease forwards;}
+.hc-num{font-family:'Bebas Neue',sans-serif;font-size:76px;line-height:1;letter-spacing:.05em;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hc-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--wd);margin-top:4px;}
+
+.heb{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--ir);margin-bottom:1.5rem;display:flex;align-items:center;gap:16px;opacity:0;animation:fu .8s .4s ease forwards;}
+.heb::before{content:'';width:30px;height:1px;background:var(--ir);}
+.hh{font-family:'Bebas Neue',sans-serif;font-size:clamp(88px,18vw,210px);line-height:.88;letter-spacing:-.01em;color:var(--ow);opacity:0;animation:fu 1s .6s ease forwards;position:relative;z-index:2;}
+.hh .out{-webkit-text-stroke:1px rgba(240,238,233,.3);color:transparent;}
+.hh .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hsr{display:flex;justify-content:space-between;align-items:flex-end;margin-top:3rem;gap:2rem;flex-wrap:wrap;opacity:0;animation:fu .8s 1s ease forwards;position:relative;z-index:2;}
+.hd{font-size:16px;font-weight:400;line-height:1.65;color:var(--wd);max-width:420px;}
+.hd strong{color:var(--ow);font-weight:700;}
+.hcg{display:flex;flex-direction:column;align-items:flex-end;gap:14px;}
+.ha{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.2em;background:var(--g);color:var(--ow);padding:16px 42px;text-decoration:none;display:inline-block;transition:transform .15s,opacity .2s;}
+.ha:hover{transform:translateY(-2px);opacity:.9;}
+.hn{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wf);}
+.sbadge{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;opacity:0;animation:fi 1s 2.2s ease forwards;}
+.sbadge span{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--wf);}
+.sline{width:1px;height:40px;background:linear-gradient(to bottom,var(--orange),transparent);animation:pulse 2s ease-in-out infinite;}
+
+/* ── MARQUEE ── */
+.mwrap{overflow:hidden;border-top:1px solid var(--b);border-bottom:1px solid var(--b);padding:11px 0;background:var(--rp);}
+.mtrack{display:flex;animation:mq 22s linear infinite;width:max-content;white-space:nowrap;}
+.mi{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.15em;color:var(--ow);padding:0 2.5rem;display:flex;align-items:center;gap:1.5rem;}
+.md{width:5px;height:5px;background:var(--orange);border-radius:50%;opacity:.6;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SHARED ── */
+.stag{font-family:'Syne Mono',monospace;font-size:11px;color:var(--ir);letter-spacing:.2em;text-transform:uppercase;margin-bottom:3rem;display:flex;align-items:center;gap:12px;}
+.stag::before{content:'//';opacity:.5;}
+
+/* ── OFFER ── */
+.offer{padding:120px 2.5rem;max-width:1200px;margin:0 auto;}
+.oh{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,110px);line-height:.95;letter-spacing:.02em;color:var(--ow);margin-bottom:70px;}
+.oh .dim{color:var(--wf);}
+.og{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--b);}
+.oc{padding:2.5rem 2rem;border-right:1px solid var(--b);position:relative;overflow:hidden;transition:background .3s;}
+.oc:last-child{border-right:none;}
+.oc:hover{background:rgba(74,26,122,.3);}
+.oc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.oc:hover::before{transform:scaleX(1);}
+.ocn{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;margin-bottom:1.25rem;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.4;}
+.ot{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:.05em;color:var(--ow);margin-bottom:.75rem;}
+.ob{font-size:13px;line-height:1.75;color:var(--wd);}
+
+/* ── STATEMENT ── */
+.stat-band{padding:110px 2.5rem;border-top:1px solid var(--b);border-bottom:1px solid var(--b);background:var(--rp);text-align:center;position:relative;overflow:hidden;}
+.stat-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,154,91,.06) 0%,transparent 70%);pointer-events:none;}
+.st{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,5.5vw,72px);line-height:1.06;letter-spacing:.03em;color:var(--ow);max-width:980px;margin:0 auto;position:relative;z-index:1;}
+.st .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ss{font-size:16px;font-weight:400;color:var(--wd);max-width:520px;margin:2rem auto 0;line-height:1.75;position:relative;z-index:1;}
+
+/* ── EVENT HYPE ── */
+.event-hype{padding:120px 2.5rem;max-width:1200px;margin:0 auto;}
+.eh{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,100px);line-height:.95;color:var(--ow);margin-bottom:20px;}
+.eh .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.esub{font-size:16px;color:var(--wd);max-width:500px;line-height:1.7;margin-bottom:70px;}
+
+/* big event card */
+.ecard{border:1px solid var(--bm);background:rgba(74,26,122,.18);position:relative;overflow:hidden;}
+.ecard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g);}
+.ecard-inner{display:grid;grid-template-columns:1fr 1.15fr;}
+
+.el{padding:3.5rem;border-right:1px solid var(--b);display:flex;flex-direction:column;justify-content:space-between;}
+.ebadge{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:var(--ow);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 14px;margin-bottom:2.5rem;width:fit-content;}
+.ebadge::before{content:'●';font-size:8px;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.etitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,5vw,68px);line-height:.93;letter-spacing:.02em;color:var(--ow);}
+.esub2{font-size:15px;color:var(--wd);margin-top:1.25rem;line-height:1.65;max-width:320px;}
+.emeta{margin-top:3rem;display:flex;flex-direction:column;gap:10px;}
+.emi{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--wd);}
+.emk{font-family:'Syne Mono',monospace;color:var(--ir);font-size:11px;min-width:44px;}
+
+.er{padding:3.5rem;display:flex;flex-direction:column;justify-content:space-between;}
+.ewl{font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ir);margin-bottom:1.5rem;}
+.efl{list-style:none;}
+.ef{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--b);font-size:14px;color:var(--wd);transition:color .2s,padding-left .2s;}
+.ef:first-child{border-top:1px solid var(--b);}
+.ef:hover{color:var(--ow);padding-left:6px;}
+.efn{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--bm);min-width:28px;transition:color .2s;}
+.ef:hover .efn{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ticket CTA */
+.ticket-block{margin-top:3rem;background:rgba(26,10,46,.6);border:1px solid var(--bm);padding:2rem;position:relative;overflow:hidden;}
+.ticket-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g);}
+.tb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.tb-price-wrap{}
+.tb-label{font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ir);margin-bottom:6px;}
+.tb-price{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;letter-spacing:.02em;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tb-price sub{font-size:22px;vertical-align:middle;letter-spacing:0;}
+.tb-value{font-size:13px;color:var(--wd);line-height:1.6;max-width:260px;padding-top:8px;}
+.tb-value strong{color:var(--ow);}
+.tb-cta{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.15em;background:var(--g);color:var(--ow);padding:16px 36px;text-decoration:none;display:block;text-align:center;transition:opacity .2s,transform .15s;margin-top:.5rem;}
+.tb-cta:hover{opacity:.88;transform:translateY(-1px);}
+.tb-note{font-size:11px;color:var(--wf);letter-spacing:.08em;text-transform:uppercase;margin-top:12px;text-align:center;}
+
+/* ── EVENTS TYPES ── */
+.etype-section{padding:0 2.5rem 120px;max-width:1200px;margin:0 auto;}
+.etype-head{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,76px);line-height:.95;color:var(--ow);margin-bottom:50px;}
+.etype-head .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.etypes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+.etype{background:rgba(26,10,46,.85);padding:2.25rem 2rem;transition:background .25s;position:relative;overflow:hidden;}
+.etype::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.etype:hover{background:rgba(74,26,122,.35);}
+.etype:hover::after{transform:scaleX(1);}
+.etag{font-family:'Syne Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ir);margin-bottom:1rem;}
+.etn{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.06em;color:var(--ow);margin-bottom:.75rem;}
+.etd{font-size:13px;color:var(--wd);line-height:1.65;}
+
+/* ── COMMUNITY ── */
+.comm{padding:100px 2.5rem;background:var(--rp);border-top:1px solid var(--b);position:relative;overflow:hidden;}
+.comm::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(255,154,91,.05) 0%,transparent 70%);pointer-events:none;}
+.comm-inner{max-width:1200px;margin:0 auto;}
+.comm-head{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,80px);line-height:.95;color:var(--ow);margin-bottom:60px;}
+.comm-head .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.comm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+.cblock{background:rgba(26,10,46,.75);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .3s;}
+.cblock:hover{background:rgba(26,10,46,.95);}
+.cblock::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.cblock:hover::before{transform:scaleX(1);}
+.cbn{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.25;margin-bottom:1rem;}
+.cbt{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;color:var(--ow);margin-bottom:.75rem;}
+.cbd{font-size:13px;line-height:1.75;color:var(--wd);}
+
+/* ── SOCIAL PROOF ── */
+.voices{padding:100px 2.5rem;max-width:1200px;margin:0 auto;}
+.vhead{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,6vw,72px);line-height:.95;color:var(--ow);margin-bottom:60px;}
+.vhead .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);}
+.vcard{background:rgba(26,10,46,.85);padding:2.5rem 2rem;position:relative;}
+.vcard::before{content:'\201C';font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:1;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:.3;display:block;margin-bottom:.5rem;}
+.vq{font-size:15px;line-height:1.75;color:var(--ow);font-weight:400;margin-bottom:1.5rem;font-style:italic;}
+.vattr{font-family:'Syne Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ir);}
+
+/* ── CHEV ── */
+.chev{padding:56px 2.5rem;background:var(--dp);border-top:1px solid var(--b);}
+.chev-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;}
+.ctag{font-family:'Syne Mono',monospace;font-size:11px;color:var(--ir);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;}
+.cdiv{width:1px;height:40px;background:var(--b);flex-shrink:0;}
+.ctxt{font-size:14px;color:var(--wd);line-height:1.7;max-width:700px;}
+.ctxt strong{color:var(--ow);}
+
+/* ── FINAL CTA ── */
+.fcta{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 2.5rem;position:relative;overflow:hidden;}
+.fbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(74,26,122,.55) 0%,transparent 70%);pointer-events:none;}
+.fglow{position:absolute;width:700px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,154,91,.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:breathe 5s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.1);}}
+.fey{font-family:'Syne Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ir);margin-bottom:2rem;position:relative;z-index:1;}
+.fh{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,12vw,145px);line-height:.92;color:var(--ow);position:relative;z-index:1;margin-bottom:2.5rem;}
+.fh .gr{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fh .out{-webkit-text-stroke:1px rgba(240,238,233,.28);color:transparent;}
+.fb{font-size:17px;color:var(--wd);max-width:480px;line-height:1.65;margin:0 auto 1rem;position:relative;z-index:1;}
+
+/* inline ticket CTA in final */
+.ftix{position:relative;z-index:1;margin:2rem auto 0;max-width:520px;background:rgba(26,10,46,.7);border:1px solid var(--bm);padding:2.5rem;}
+.ftix::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g);}
+.ftix-price-row{display:flex;align-items:baseline;gap:12px;justify-content:center;margin-bottom:1rem;}
+.ftix-price{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:1;letter-spacing:.02em;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ftix-price sub{font-size:24px;vertical-align:middle;letter-spacing:0;}
+.ftix-desc{font-size:14px;color:var(--wd);line-height:1.65;margin-bottom:2rem;text-align:center;}
+.ftix-desc strong{color:var(--ow);}
+.ftix-btn{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.15em;background:var(--g);color:var(--ow);padding:18px 52px;text-decoration:none;display:block;text-align:center;width:100%;transition:opacity .2s,transform .15s;}
+.ftix-btn:hover{opacity:.88;transform:translateY(-1px);}
+.ftix-note{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--wf);margin-top:14px;text-align:center;}
+
+footer{background:var(--dp);border-top:1px solid var(--b);padding:2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.fl{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.12em;}
+.fl span{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fn{font-family:'Syne Mono',monospace;font-size:11px;color:var(--wf);letter-spacing:.08em;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.12s;}.d2{transition-delay:.24s;}.d3{transition-delay:.36s;}
+
+@keyframes fu{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+@media(max-width:960px){
+  .og{grid-template-columns:repeat(2,1fr);}
+  .ecard-inner{grid-template-columns:1fr;}
+  .el{border-right:none;border-bottom:1px solid var(--b);}
+  .etypes{grid-template-columns:1fr;}
+  .comm-grid{grid-template-columns:1fr;}
+  .vgrid{grid-template-columns:1fr;}
+  nav .nla{display:none;}
+}
+@media(max-width:600px){
+  .og{grid-template-columns:1fr;}
+  nav{padding:1.25rem 1.5rem;}
+  .hero,.offer,.event-hype,.etype-section,.voices{padding-left:1.5rem;padding-right:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cring"></div>
+
+<nav id="nav">
+  <div class="nl">C<span>ORE</span></div>
+  <div class="nr">
+    <a href="#what" class="nla">What's Inside</a>
+    <a href="#event" class="nla">The Event</a>
+    <a href="#ticket" class="np">Get Tickets &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hbg"></div><div class="hnoise"></div><div class="hgrid"></div>
+  <div class="hcount">
+    <div class="hc-num" id="cnum">0</div>
+    <div class="hc-label">People already<br>signed up</div>
+  </div>
+  <div style="position:relative;z-index:2;">
+    <p class="heb">South Africa &middot; Est. 2025</p>
+    <h1 class="hh">YOUR<br><span class="out">PEOPLE.</span><br>YOUR <span class="gr">COUNTRY.</span></h1>
+    <div class="hsr">
+      <p class="hd"><strong>CORE</strong> is the exclusive network for Jewish young professionals in South Africa &mdash; built around the events, connections, and experiences that actually make life in this country <strong>worth staying for</strong>.</p>
+      <div class="hcg">
+        <a href="#ticket" class="ha">Get Your Ticket &rarr;</a>
+        <p class="hn">R360 &middot; Includes first month of CORE</p>
+      </div>
+    </div>
+  </div>
+  <div class="sbadge"><div class="sline"></div><span>Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mwrap"><div class="mtrack" id="mtrack"></div></div>
+
+<!-- WHAT YOU GET -->
+<section id="what">
+  <div class="offer">
+    <div class="stag rv">What CORE gives you</div>
+    <h2 class="oh rv">THE NETWORK<br><span class="dim">YOU'VE BEEN MISSING.</span></h2>
+    <div class="og rv">
+      <div class="oc">
+        <div class="ocn">01</div>
+        <div class="ot">The Events</div>
+        <p class="ob">Carefully curated experiences that bring the right people together in the right rooms. Networking nights, sports tournaments, supper clubs, and cultural events that actually go off.</p>
+      </div>
+      <div class="oc">
+        <div class="ocn">02</div>
+        <div class="ot">The Network</div>
+        <p class="ob">Direct access to hundreds of driven young Jewish professionals across every field in South Africa. Doctors, founders, lawyers, creatives &mdash; the connections you make here compound for decades.</p>
+      </div>
+      <div class="oc">
+        <div class="ocn">03</div>
+        <div class="ot">The Matchmaking</div>
+        <p class="ob">CORE puts you in the same rooms as the most eligible, ambitious singles in the community. No apps. No awkwardness. Just people meeting people, the way it was always meant to happen.</p>
+      </div>
+      <div class="oc">
+        <div class="ocn">04</div>
+        <div class="ot">The Community</div>
+        <p class="ob">A home base in a country that can feel disconnected. A group chat that actually replies. A calendar full of things worth going to. CORE is the social infrastructure your life in South Africa has been missing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<div class="stat-band">
+  <p class="st rv">SOUTH AFRICA HAS EVERYTHING.<br>EXCEPT A REASON TO <span class="gr">STAY TOGETHER.</span></p>
+  <p class="ss rv">CORE is the missing piece &mdash; a community of young Jewish professionals who actually show up for each other, built around events worth leaving the house for.</p>
+</div>
+
+<!-- THE EVENT -->
+<section class="event-hype" id="event">
+  <div class="stag rv">The Founding Night</div>
+  <h2 class="eh rv">THE EVENT<br>THAT <span class="gr">STARTS</span><br>EVERYTHING.</h2>
+  <p class="esub rv">One night. The first of its kind. The room where CORE becomes real and where the people who matter most to your next decade all end up in the same place.</p>
+
+  <div class="ecard rv">
+    <div class="ecard-inner">
+      <div class="el">
+        <div>
+          <div class="ebadge">Founding Event &middot; Now Open</div>
+          <div class="etitle">THE<br>FOUNDING<br>NIGHT</div>
+          <p class="esub2">A curated evening for Jewish young professionals across South Africa &mdash; built for real conversation, real connection, and the kind of night you tell people about for years.</p>
+        </div>
+        <div class="emeta">
+          <div class="emi"><span class="emk">LOC</span><span>South Africa &middot; Exclusive Venue TBA</span></div>
+          <div class="emi"><span class="emk">DATE</span><span>Announcement Coming Soon</span></div>
+          <div class="emi"><span class="emk">WHO</span><span>Jewish YPs across South Africa &middot; Ages 22&ndash;35</span></div>
+          <div class="emi"><span class="emk">SPOTS</span><span>Strictly Limited &middot; Filling Fast</span></div>
+        </div>
+      </div>
+      <div class="er">
+        <div>
+          <div class="ewl">// What's happening on the night</div>
+          <ul class="efl">
+            <li class="ef"><span class="efn">01</span>A curated room of South Africa's most interesting young professionals</li>
+            <li class="ef"><span class="efn">02</span>Structured networking designed for real conversations, not business cards</li>
+            <li class="ef"><span class="efn">03</span>The best atmosphere we can build &mdash; venue, sound, and crowd curated</li>
+            <li class="ef"><span class="efn">04</span>Single? The guest list is intentional. Come as you are.</li>
+            <li class="ef"><span class="efn">05</span>The official launch of a community that will define your decade</li>
+          </ul>
+        </div>
+        <!-- TICKET BLOCK -->
+        <div class="ticket-block" id="ticket">
+          <div class="tb-top">
+            <div class="tb-price-wrap">
+              <div class="tb-label">// Your ticket</div>
+              <div class="tb-price"><sub>R</sub>360</div>
+            </div>
+            <p class="tb-value"><strong>One ticket = entry to The Founding Night + your first month of CORE membership.</strong> The events, the network, the community &mdash; all in. From tonight.</p>
+          </div>
+          <a href="mailto:join@coreza.co.za" class="tb-cta">Get My Ticket &rarr;</a>
+          <p class="tb-note">Limited spots &middot; R360 is tax-deductible &middot; Cancel anytime after</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT TYPES -->
+<section class="etype-section">
+  <div class="stag rv">After The Founding Night</div>
+  <h2 class="etype-head rv">THIS IS WHAT<br><span class="gr">EVERY MONTH</span> LOOKS LIKE.</h2>
+  <div class="etypes rv">
+    <div class="etype">
+      <div class="etag">// Professional</div>
+      <div class="etn">Networking &amp; Industry Nights</div>
+      <p class="etd">Panels, drinks, boardroom dinners. Meet your next co-founder, client, or business partner in a room where everyone already has something in common.</p>
+    </div>
+    <div class="etype">
+      <div class="etag">// Social</div>
+      <div class="etn">Socials, Dinners &amp; Nights Out</div>
+      <p class="etd">Supper clubs, city takeovers, gallery nights, Shabbat dinners. The CORE social calendar is what your group chat is always failing to organise.</p>
+    </div>
+    <div class="etype">
+      <div class="etag">// Active</div>
+      <div class="etn">Sports &amp; Tournaments</div>
+      <p class="etd">Padel, golf, football, running. Friendly competition that builds the kind of friendships you can&rsquo;t manufacture in any other setting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY HOOKS -->
+<section class="comm">
+  <div class="comm-inner">
+    <div class="stag rv">Why people join</div>
+    <h2 class="comm-head rv">THREE THINGS<br>MONEY <span class="gr">CAN&rsquo;T BUY.</span><br>(CORE CAN.)</h2>
+    <div class="comm-grid rv">
+      <div class="cblock">
+        <div class="cbn">01</div>
+        <div class="cbt">The Right Room</div>
+        <p class="cbd">The most valuable thing in your 20s and 30s is being in rooms with the right people. CORE curates those rooms every single month. You just have to show up.</p>
+      </div>
+      <div class="cblock">
+        <div class="cbn">02</div>
+        <div class="cbt">A Real Social Life</div>
+        <p class="cbd">Past varsity, the social infrastructure disappears. CORE rebuilds it &mdash; a ready-made community of people your age, in your country, with things worth doing together.</p>
+      </div>
+      <div class="cblock">
+        <div class="cbn">03</div>
+        <div class="cbt">Someone Worth Meeting</div>
+        <p class="cbd">CORE brings together the most ambitious, interesting Jewish singles across South Africa in settings that actually work. No algorithm. No swiping. Just real people in real rooms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF / VOICES -->
+<section class="voices">
+  <div class="stag rv">From the founding members</div>
+  <h2 class="vhead rv">WHY THEY<br><span class="gr">SIGNED UP.</span></h2>
+  <div class="vgrid rv">
+    <div class="vcard">
+      <p class="vq">"I&rsquo;ve been out of varsity for three years and this is the first thing that&rsquo;s actually made the community feel alive again."</p>
+      <div class="vattr">Founding Member &middot; Marketing</div>
+    </div>
+    <div class="vcard">
+      <p class="vq">"The quality of the people in the room was unlike anything I&rsquo;d experienced. Everyone was there because they wanted to be, not because they had to be."</p>
+      <div class="vattr">Founding Member &middot; Finance</div>
+    </div>
+    <div class="vcard">
+      <p class="vq">"I came for the networking. I stayed for the people. Hadn&rsquo;t expected to genuinely enjoy myself &mdash; but here we are."</p>
+      <div class="vattr">Founding Member &middot; Technology</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEV MENTION -->
+<div class="chev">
+  <div class="chev-in">
+    <div class="ctag">// Powered by purpose</div>
+    <div class="cdiv"></div>
+    <p class="ctxt">CORE is a division of <strong>The Chevra Kadisha</strong>. Your R360 ticket is a tax-deductible donation that helps sustain the Jewish community in South Africa. You get an extraordinary experience. The community gets its future. Everyone wins.</p>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="fcta">
+  <div class="fbg"></div><div class="fglow"></div>
+  <p class="fey rv">// One night. One decision.</p>
+  <h2 class="fh rv">THE ROOM<br><span class="out">YOU'VE</span><br>BEEN <span class="gr">WAITING FOR.</span></h2>
+  <p class="fb rv">Spots are limited. The kind of evening that only works when the guest list is right &mdash; and we&rsquo;re keeping it that way.</p>
+
+  <div class="ftix rv">
+    <div class="ftix-price-row">
+      <div class="ftix-price"><sub>R</sub>360</div>
+    </div>
+    <p class="ftix-desc"><strong>One ticket. Entry to The Founding Night &plus; your first month of CORE membership.</strong><br>The events, the network, the community &mdash; all starting from one evening.</p>
+    <a href="mailto:join@coreza.co.za" class="ftix-btn">Get My Ticket &rarr;</a>
+    <p class="ftix-note">Strictly limited spots &middot; Tax-deductible &middot; Ages 22&ndash;35 &middot; South Africa</p>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">C<span>ORE</span></div>
+  <p class="fn">// A division of The Chevra Kadisha &middot; South Africa &middot; Est. 2025</p>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),cr=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+document.querySelectorAll('a,button,.oc,.etype,.cblock,.vcard,.ef,.mission-stat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('h'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('h'));
+});
+(function t(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(t);})();
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60));
+
+// Reveal
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target);}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Counter
+(function(){
+  const el=document.getElementById('cnum');
+  let t=null;
+  function step(ts){
+    if(!t)t=ts;
+    const p=Math.min((ts-t)/2400,1);
+    el.textContent=Math.floor((1-Math.pow(1-p,3))*47);
+    if(p<1)requestAnimationFrame(step); else el.textContent=47;
+  }
+  setTimeout(()=>requestAnimationFrame(step),1200);
+})();
+
+// Marquee
+const items=['The Founding Night','Limited Spots Remaining','Get Your Ticket Now','Business Networking','Sports Tournaments','Exclusive Socials','SA Young Professionals','Matchmaking & Mingling','R360 · Includes First Month'];
+const track=document.getElementById('mtrack');
+[...items,...items].forEach(text=>{
+  const d=document.createElement('div');
+  d.className='mi';
+  d.innerHTML=text+'<span class="md"></span>';
+  track.appendChild(d);
+});
+</script>
+</body>
+</html>
